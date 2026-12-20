@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cartinha pra mãe</title>
+  <meta name="claude:search"
+    content="Cartinha de aniversário animada para uma mãe. A pessoa toca no envelope vermelho, o lacre quebra, a carta sai e se abre num jardim que floresce. No fim há um bolo com velas para apagar e confete. Cartão de aniversário virtual, carta interativa.">
+
+  <!-- 1. Frase acima do envelope -->
+  <script type="text/plain" id="t-envelope">
+Tem uma cartinha pra você, mãe
+</script>
+
+  <!-- 2. Começo da carta -->
+  <script type="text/plain" id="t-titulo">
+Mãe, feliz aniversário!
+</script>
+
+  <!-- 3. A CARTA (do tamanho que você quiser) -->
+  <script type="text/plain" id="t-carta">
+Mãe, muito obrigado por tudo que a senhora fez e faz por nós, homens da familia. Sinto realmente muito orgulho de ser seu filho.
+
+Daniela, sei que a senhora é uma mulher muito forte, sempre com seu tom descontraido e sorridente, traz uma energia de alegria e paz pra essa casa.
+
+Amiga, com toda certeza, você é a pessoa com quem mais eu me identifico nessa terra e fico muito feliz em relação a isso, se eu precisar de qualquer coisa, sei que posso contar com você.
+
+Não tenho palavras pra descrever o quanto sou grato de ter você como mãe e amiga.
+
+</script>
+
+  <!-- 4. Assinatura -->
+  <script type="text/plain" id="t-assinatura">
+Com amor, FF
+</script>
+
+  <!-- 5. Frase que aparece depois que ela apaga as velas -->
+  <script type="text/plain" id="t-final">
+Te amo mil milhões, mamis!
+</script>
+
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@500;700&display=swap">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #571029;
+      --red: #cf2850;
+      --gold: #f7b733;
+      --hand: Caveat, "Segoe Print", cursive
+    }
+
+    * {
+      box-sizing: border-box;
+      min-width: 0
+    }
+
+    html {
+      background: #ffc4d0
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font: 500 18px/1.65 Nunito, system-ui, sans-serif;
+      overflow-x: clip
+    }
+
+    h1,
+    h2 {
+      font: 700 clamp(38px, 8vw, 52px)/1.05 var(--hand);
+      margin: 0;
+      text-wrap: balance;
+      overflow-wrap: anywhere
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 6px;
+      border-radius: 8px
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <style>
+    #ceu,
+    #jardim,
+    #stage,
+    #fx {
+      position: fixed;
+      inset: 0
+    }
+
+    #ceu {
+      background: linear-gradient(#ffb3c6, #ffdcca 75%);
+      overflow: hidden
+    }
+
+    #ceu i {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: min(120vw, 820px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      translate: -50% -50%;
+      background: #ffe9d6
+    }
+
+    #ceu i+i {
+      width: min(86vw, 590px);
+      background: #fff4e2
+    }
+
+    #jardim {
+      top: auto;
+      height: 30vh;
+      height: 30svh;
+      pointer-events: none
+    }
+
+    #jardim>svg {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 62%
+    }
+
+    .flor {
+      position: absolute;
+      bottom: -6px;
+      transform-origin: 50% 100%;
+      animation: vento 5s ease-in-out infinite alternate
+    }
+
+    .flor svg {
+      display: block;
+      width: 100%;
+      overflow: visible;
+      transform-origin: 50% 100%;
+      transform: scale(.62);
+      transition: transform 1.8s cubic-bezier(.2, 1.3, .4, 1)
+    }
+
+    .flor g {
+      transform-origin: 50px 46px;
+      transform: scale(.5);
+      transition: transform 1.6s cubic-bezier(.2, 1.5, .4, 1)
+    }
+
+    .flor svg,
+    .flor g {
+      transition-delay: var(--d)
+    }
+
+    .aberto .flor svg,
+    .aberto .flor g {
+      transform: none
+    }
+
+    @keyframes vento {
+      from {
+        rotate: -3deg
+      }
+
+      to {
+        rotate: 3deg
+      }
+    }
+
+    #fx {
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1
+    }
+  </style>
+  <div id="ceu" aria-hidden="true"><i></i><i></i></div>
+  <div id="jardim" aria-hidden="true">
+    <svg viewBox="0 0 1000 200" preserveAspectRatio="none">
+      <path fill="#9ccb86" d="M0 90Q220 0 480 70T1000 40V200H0Z" />
+      <path fill="#6fae66" d="M0 140Q300 60 560 120T1000 100V200H0Z" />
+    </svg>
+  </div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <style>
+    #stage {
+      z-index: 2;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: clamp(24px, 5vh, 48px);
+      padding: 16px 16px 12vh;
+      text-align: center;
+      overflow: hidden
+    }
+
+    #env {
+      --w: min(84vw, 460px, 72vh);
+      position: relative;
+      width: var(--w);
+      height: calc(var(--w)*.6667);
+      animation: boia 3.6s ease-in-out infinite alternate
+    }
+
+    #env.indo {
+      animation-play-state: paused
+    }
+
+    #env>* {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      overflow: visible
+    }
+
+    #tras {
+      z-index: 1
+    }
+
+    #bolso {
+      z-index: 3
+    }
+
+    #env #mini {
+      z-index: 2;
+      left: 6%;
+      top: 5%;
+      width: 88%;
+      height: 90%;
+      background: #fff;
+      border-radius: 6px
+    }
+
+    #aba {
+      z-index: 4;
+      transform-origin: 50% 2.5%;
+      transform: perspective(900px)
+    }
+
+    #env .lacre {
+      z-index: 5;
+      width: 21%;
+      left: 39.5%;
+      top: 40%
+    }
+
+    .lacre.e {
+      clip-path: polygon(0 0, 52% 0, 44% 30%, 56% 55%, 48% 100%, 0 100%)
+    }
+
+    .lacre.d {
+      clip-path: polygon(52% 0, 100% 0, 100% 100%, 48% 100%, 56% 55%, 44% 30%)
+    }
+
+    #env:hover .lacre {
+      scale: 1.07
+    }
+
+    .lacre {
+      transition: scale .3s
+    }
+
+    #dica {
+      margin: 0;
+      font-weight: 700;
+      animation: pisca 1.6s ease-in-out infinite alternate
+    }
+
+    @keyframes boia {
+      from {
+        translate: 0 -6px;
+        rotate: -1deg
+      }
+
+      to {
+        translate: 0 8px;
+        rotate: 1deg
+      }
+    }
+
+    @keyframes pisca {
+      from {
+        opacity: 1
+      }
+
+      to {
+        opacity: .65
+      }
+    }
+  </style>
+  <section id="stage">
+    <h1 id="frase"></h1>
+    <button id="env" aria-label="Abrir a cartinha">
+      <svg id="tras" viewBox="0 0 300 200">
+        <rect y="4" width="300" height="196" rx="8" fill="#8f1535" />
+      </svg>
+      <span id="mini"></span>
+      <svg id="bolso" viewBox="0 0 300 200">
+        <path fill="#c02248" d="M0 4L150 112 300 4V192Q300 200 292 200H8Q0 200 0 192Z" />
+        <path fill="#a81a3d" d="M3 198L137 92Q150 82 163 92L297 198Z" />
+        <path fill="#dc3a60" d="M5 199L137 97Q150 87 163 97L295 199Q294 200 292 200H8Z" />
+      </svg>
+      <svg id="aba" viewBox="0 0 300 200">
+        <path fill="#a81a3d" d="M3 5H297L162 120Q150 129 138 120Z" />
+        <path id="abac" fill="#e64a6e" d="M0 10Q0 2 8 2H292Q300 2 300 10L161 114Q150 122 139 114Z" />
+      </svg>
+      <svg class="lacre e" viewBox="0 0 60 60">
+        <use href="#selo" />
+      </svg>
+      <svg class="lacre d" viewBox="0 0 60 60">
+        <use href="#selo" />
+      </svg>
+    </button>
+    <p id="dica">Toque no coração para abrir</p>
+  </section>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="selo">
+        <path fill="#d98e14"
+          d="M30 3C40 1 47 8 52 13S60 27 57 35 52 51 43 55 24 60 16 54 2 42 3 31 9 13 16 8 24 4 30 3Z" />
+        <circle cx="30" cy="30" r="22" fill="#f7b733" />
+        <path d="M12 22A20 20 0 0 1 30 10" fill="none" stroke="#ffe3a0" stroke-width="3" stroke-linecap="round" />
+        <path fill="#c97c0c" d="M30 45C10 31 17 18 24 18 28 18 30 22 30 24 30 22 32 18 36 18 43 18 50 31 30 45Z" />
+      </g>
+    </defs>
+  </svg>
+
+  <style>
+    main {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      justify-items: center;
+      padding: clamp(20px, 6vh, 64px) 16px 5vh
+    }
+
+    #carta {
+      width: min(640px, 100%);
+      background: #fff;
+      border-radius: 8px;
+      padding: clamp(30px, 7vw, 64px) clamp(22px, 7vw, 64px);
+      box-shadow: 0 18px 50px #8f153533;
+      transform-origin: 0 0;
+      outline: 0
+    }
+
+    #carta h2 {
+      color: var(--red);
+      margin-bottom: 24px
+    }
+
+    #carta p {
+      margin: 0 0 1.1em;
+      white-space: pre-line;
+      overflow-wrap: anywhere
+    }
+
+    #carta #ass {
+      font: 700 34px/1.15 var(--hand);
+      margin: 32px 0 0;
+      text-align: right
+    }
+
+    #festa {
+      min-height: 92vh;
+      display: grid;
+      align-content: end;
+      justify-items: center;
+      gap: 28px;
+      text-align: center;
+      padding-top: 72px
+    }
+
+    #bolo {
+      width: min(78vw, 340px)
+    }
+
+    #bolo svg {
+      display: block;
+      width: 100%;
+      overflow: visible
+    }
+
+    .fogo {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: fogo .5s ease-in-out infinite alternate
+    }
+
+    .fumo {
+      opacity: 0
+    }
+
+    .apagou .fogo {
+      animation: none;
+      transform: scale(0);
+      transition: transform .35s ease-in
+    }
+
+    .apagou .fumo {
+      animation: fumo 1.8s ease-out forwards
+    }
+
+    @keyframes fogo {
+      from {
+        transform: scale(.92, 1) rotate(-3deg)
+      }
+
+      to {
+        transform: scale(1.05, 1.12) rotate(3deg)
+      }
+    }
+
+    @keyframes fumo {
+      0% {
+        opacity: 0;
+        transform: none
+      }
+
+      25% {
+        opacity: .8
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(-46px)
+      }
+    }
+
+    #denovo {
+      min-height: 48px;
+      padding: 0 26px;
+      border-radius: 24px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700
+    }
+
+    #denovo.off {
+      visibility: hidden
+    }
+  </style>
+  <main id="main" hidden>
+    <article id="carta" tabindex="-1">
+      <h2 id="tit"></h2>
+      <div id="txt"></div>
+      <p id="ass"></p>
+    </article>
+    <section id="festa">
+      <h2 id="pedido" aria-live="polite">Faça um pedido e toque no bolo</h2>
+      <button id="bolo" aria-label="Apagar as velas"><svg viewBox="0 0 340 290">
+          <g id="velas"></g>
+          <ellipse cx="170" cy="272" rx="166" ry="16" fill="#571029" opacity=".22" />
+          <ellipse cx="170" cy="264" rx="160" ry="16" fill="#fff" />
+          <path fill="#f58aa5" d="M30 182H310V250Q310 264 170 264T30 250Z" />
+          <path fill="#e26a8a" d="M262 182H310V250Q310 258 262 262Z" />
+          <path fill="#fff"
+            d="M30 176Q30 168 170 168T310 176V196Q301 218 290 198 279 184 268 200 256 226 243 200 231 186 219 200 207 216 195 200 182 186 170 202 157 228 145 202 133 186 121 200 109 218 97 200 84 186 72 200 60 222 49 200 40 188 30 198Z" />
+          <path fill="#cf2850" d="M76 108H264V172Q264 182 170 182T76 172Z" />
+          <path fill="#a81a3d" d="M228 108H264V172Q264 178 228 180Z" />
+          <path fill="#ffe9d6"
+            d="M76 104Q76 94 170 94T264 104V118Q255 136 245 120 234 108 223 122 212 142 201 122 190 108 180 122 169 138 158 122 148 108 137 122 126 144 115 122 104 108 95 122 86 134 76 118Z" />
+          <g fill="#f7b733">
+            <circle cx="66" cy="236" r="6" />
+            <circle cx="118" cy="242" r="6" />
+            <circle cx="170" cy="244" r="6" />
+            <circle cx="222" cy="242" r="6" />
+            <circle cx="274" cy="236" r="6" />
+          </g>
+        </svg></button>
+      <button id="denovo" class="off">Abrir de novo</button>
+    </section>
+  </main>
+
+  <script>{
+      const $ = i => document.getElementById(i), ler = i => $('t-' + i).textContent.trim();
+      const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+      const pausa = ms => new Promise(r => setTimeout(r, calmo ? 0 : ms));
+
+      // textos
+      $('frase').textContent = ler('envelope'); $('tit').textContent = ler('titulo'); $('ass').textContent = ler('assinatura');
+      ler('carta').split(/\r?\n\s*\r?\n/).forEach(t => { const p = document.createElement('p'); p.textContent = t.trim(); $('txt').append(p) });
+
+      // flores
+      const volta = (n, f) => Array.from({ length: n }, (_, i) => f(i * 360 / n)).join('');
+      const tipos = [
+        c => volta(10, a => `<ellipse cx="50" cy="22" rx="9" ry="22" fill="${a % 72 ? c : '#ffe4ec'}" transform="rotate(${a} 50 46)"/>`) + '<circle cx="50" cy="46" r="12" fill="#f7b733"/><circle cx="47" cy="43" r="6" fill="#ffd36b"/>',
+        c => `<path fill="${c}" d="M22 12Q36 20 50 4 64 20 78 12 86 74 50 76 14 74 22 12Z"/><path fill="#fff" opacity=".28" d="M50 4Q30 30 42 75 14 70 22 12 36 20 50 4Z"/>`,
+        c => volta(5, a => `<circle cx="50" cy="26" r="19" fill="${c}" transform="rotate(${a} 50 46)"/>`) + `<circle cx="50" cy="46" r="17" fill="#fff" opacity=".3"/><circle cx="50" cy="46" r="8" fill="#571029"/>`
+      ];
+      const cores = ['#ffffff', '#ff6f61', '#cf2850', '#ffffff', '#f7b733', '#f0628a'];
+      const n = innerWidth < 600 ? 11 : 20;
+      for (let i = 0; i < n; i++) {
+        const w = 44 + (i * 37 % 40), d = document.createElement('div'); d.className = 'flor';
+        d.style.cssText = `left:calc(${(i + .5) * 100 / n}% - ${w / 2}px);width:${w}px;animation-delay:-${i * .7}s;--d:${(i * 7 % n) * 70}ms`;
+        d.innerHTML = `<svg viewBox="0 0 100 230"><path d="M50 46Q44 140 50 232" fill="none" stroke="#3f8148" stroke-width="6"/><path fill="#4f9a55" d="M49 180Q14 168 10 128 46 136 49 180ZM50 200Q84 186 90 150 54 158 50 200Z"/><g>${tipos[i % 3](cores[i % 6])}</g></svg>`;
+        $('jardim').append(d);
+      }
+
+      // velas
+      $('velas').innerHTML = [115, 142, 170, 198, 225].map((x, i) => `<rect x="${x - 5}" y="${52 - i % 2 * 8}" width="10" height="54" rx="3" fill="${i % 2 ? '#f7b733' : '#f0628a'}"/><path class="fumo" style="animation-delay:${i * .1}s" d="M${x} ${42 - i % 2 * 8}q-6-8 0-15t0-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><g class="fogo" style="animation-delay:-${i * .17}s;transition-delay:${i * .1}s"><path fill="#ff8a3c" d="M${x} ${14 - i % 2 * 8}q14 20 8 30t-16 0 8-30Z"/><path fill="#ffe28a" d="M${x} ${28 - i % 2 * 8}q7 10 4 17t-8 0 4-17Z"/></g>`).join('');
+
+      // pétalas e confete
+      const cv = $('fx'), c = cv.getContext('2d'); let ps = [], chuva = false, rodando = false, antes = 0;
+      const tam = () => { const r = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * r; cv.height = innerHeight * r; c.setTransform(r, 0, 0, r, 0, 0) };
+      tam(); addEventListener('resize', tam);
+      const petala = y => ({ x: Math.random() * innerWidth, y, vx: 12, vy: 30 + Math.random() * 30, a: Math.random() * 6, va: .8, s: 6 + Math.random() * 6, cor: ['#f0628a', '#fff', '#ff8fa8'][Math.random() * 3 | 0], p: 1 });
+      function quadro(t) {
+        const dt = Math.min((t - antes) / 1000, .04); antes = t; c.clearRect(0, 0, innerWidth, innerHeight);
+        ps = ps.filter(p => {
+          if (!p.p) { p.vy += 420 * dt; p.vx *= 1 - 1.4 * dt; p.vy *= 1 - 1.4 * dt }
+          p.a += p.va * dt; p.x += (p.vx + Math.sin(p.a * 2) * 22) * dt; p.y += p.vy * dt;
+          c.save(); c.translate(p.x, p.y); c.rotate(p.a); c.scale(1, Math.cos(p.a * 1.7) * .7 + .3); c.fillStyle = p.cor;
+          if (p.p) { c.beginPath(); c.ellipse(0, 0, p.s, p.s * .6, 0, 0, 7); c.fill() } else c.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * .66);
+          c.restore();
+          if (p.y < innerHeight + 30) return true;
+          if (p.p && chuva) Object.assign(p, petala(-20));
+          return !!p.p && chuva;
+        });
+        if (ps.length) requestAnimationFrame(quadro); else rodando = false;
+      }
+      const rodar = () => { if (!rodando && !calmo) { rodando = true; antes = performance.now(); requestAnimationFrame(quadro) } };
+      const estouro = (x, y, q, dir) => { for (let i = 0; i < q; i++) { const a = -Math.PI / 2 + dir + (Math.random() - .5) * 1.3, v = 350 + Math.random() * 650; ps.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, a: Math.random() * 6, va: (Math.random() - .5) * 12, s: 8 + Math.random() * 7, cor: ['#cf2850', '#f7b733', '#fff', '#f0628a', '#4f9a55'][i % 5] }) } };
+
+      // abertura
+      let anims = [], ocupado = false;
+      const mexe = (el, k, ms, o = {}) => { const a = el.animate(k, { duration: calmo ? 1 : ms, fill: 'both', easing: 'cubic-bezier(.6,0,.2,1)', ...o, delay: calmo ? 0 : o.delay || 0 }); anims.push(a); return a.finished };
+      const chegada = () => { mexe($('env').parentNode, [{ opacity: 0, transform: 'translateY(50px)' }, { opacity: 1, transform: 'none' }], 1100, { easing: 'cubic-bezier(.2,.8,.2,1)' }) };
+
+      $('env').onclick = async () => {
+        if (ocupado) return; ocupado = true;
+        const [e, d] = document.querySelectorAll('.lacre'), env = $('env'), mini = $('mini'), carta = $('carta');
+        env.classList.add('indo');
+        mexe($('frase'), [{ opacity: 1 }, { opacity: 0 }], 400); mexe($('dica'), [{ opacity: 1 }, { opacity: 0 }], 300);
+        await mexe(e.parentNode, [{ scale: 1 }, { scale: .95 }, { scale: 1 }], 320);
+        mexe(e, [{ transform: 'none', opacity: 1 }, { transform: 'translate(-70%,110%) rotate(-70deg)', opacity: 0 }], 750, { easing: 'cubic-bezier(.4,0,.8,.6)' });
+        mexe(d, [{ transform: 'none', opacity: 1 }, { transform: 'translate(70%,110%) rotate(70deg)', opacity: 0 }], 750, { easing: 'cubic-bezier(.4,0,.8,.6)' });
+        await pausa(250);
+        mexe($('abac'), [{ fill: '#e64a6e' }, { fill: '#e64a6e', offset: .49 }, { fill: '#b51f45', offset: .51 }, { fill: '#b51f45' }], 900, { easing: 'linear' });
+        await mexe($('aba'), [{ transform: 'perspective(900px) rotateX(0)' }, { transform: 'perspective(900px) rotateX(180deg)' }], 900, { easing: 'ease-in-out' });
+        $('aba').style.zIndex = 1;
+        document.body.classList.add('aberto');
+        await mexe(mini, [{ transform: 'none' }, { transform: 'translateY(-62%)' }], 1000);
+        for (const x of [$('tras'), $('bolso'), $('aba')]) mexe(x, [{ translate: '0 0' }, { translate: '0 110vh' }], 950, { easing: 'cubic-bezier(.6,0,.9,.5)' });
+        await pausa(620);
+        chuva = true; for (let i = 0; i < 16; i++)ps.push(petala(-Math.random() * innerHeight)); rodar();
+
+        // a folha pequena vira a carta de verdade, partindo do mesmo lugar
+        const partes = [$('tit'), ...$('txt').children, $('ass')];
+        $('main').hidden = false; scrollTo(0, 0);
+        const a = mini.getBoundingClientRect(), b = carta.getBoundingClientRect(), s = a.width / b.width, corte = Math.max(0, b.height - a.height / s);
+        partes.forEach((p, i) => mexe(p, [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], 1000, { delay: 850 + Math.min(i, 8) * 420, easing: 'cubic-bezier(.2,.7,.2,1)' }));
+        mini.style.visibility = 'hidden';
+        mexe($('festa'), [{ opacity: 0 }, { opacity: 1 }], 800, { delay: 900 });
+        await mexe(carta, [
+          { transform: `translate(${a.left - b.left}px,${a.top - b.top}px) scale(${s})`, clipPath: `inset(0 0 ${corte}px 0)` },
+          { transform: 'none', clipPath: 'inset(-70px)' }], 1200);
+        $('stage').hidden = true; carta.focus({ preventScroll: true });
+      };
+
+      // velas
+      $('bolo').onclick = async () => {
+        if ($('bolo').classList.contains('apagou')) return;
+        $('bolo').classList.add('apagou'); await pausa(750);
+        cv.style.zIndex = 5;
+        estouro(0, innerHeight * .85, 90, .45); estouro(innerWidth, innerHeight * .85, 90, -.45); rodar();
+        $('pedido').textContent = ler('final');
+        mexe($('pedido'), [{ scale: .5, opacity: 0 }, { scale: 1, opacity: 1 }], 800, { easing: 'cubic-bezier(.2,1.6,.4,1)' });
+        await pausa(1800); $('denovo').classList.remove('off');
+      };
+
+      /* de novo
+      $('denovo').onclick = () => {
+        anims.forEach(a => a.cancel()); anims = []; chuva = false; ps = []; cv.style.zIndex = '';
+        document.body.classList.remove('aberto'); $('env').classList.remove('indo'); $('bolo').classList.remove('apagou');
+        $('aba').style.zIndex = $('mini').style.visibility = ''; $('denovo').classList.add('off');
+        $('pedido').textContent = 'Faça um pedido e toque no bolo';
+        $('main').hidden = true; $('stage').hidden = false; scrollTo(0, 0); ocupado = false; chegada(); $('env').focus({ preventScroll: true });
+      };
+      chegada();
+      */
+    }</script>
+</body>
+
+</html>
